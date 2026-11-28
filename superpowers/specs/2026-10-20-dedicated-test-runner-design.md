@@ -131,12 +131,16 @@ Acrescentado em 2026-11-14 (módulo 24c). Com `-w <worktree>`, o `bin/test` comp
 - **Limpeza:** o volume do worktree é apagado no fechamento do módulo (`docker volume rm <app>-<worktree>-node-modules`), junto com o worktree.
 
 ### 4.6 Sessão "Testes"
+
+> **Revisado em 2026-11-28:** o papel da Testes mudou. Ver `2026-11-28-daily-integration-design.md` (§8 e §8.1) e `operacao/sessoes/testes.md`.
 - Única sessão que roda `bin/test api --full`.
 - Recebe pedidos por `SendMessage` no formato `app · worktree/branch · escopo · motivo` e responde **só** o resumo do §4.5.
 - Investiga falha só se for pedido: o diagnóstico é da sessão dona do app.
 - Modelo recomendado: Sonnet.
 
 ### 4.7 Política de escopo
+
+> **Revisado em 2026-11-28:** a lista "Suíte completa" foi substituída pelo recorte (`bin/test api --affected`) e pelos portões do design `2026-11-28-daily-integration-design.md` (§5.2 e §6.1). O escopo fechado segue valendo para o ciclo de TDD.
 Vai para o `CLAUDE.md` da raiz.
 
 **Escopo fechado** (`bin/test api <arquivos>`, na própria sessão do app):
