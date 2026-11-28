@@ -29,7 +29,7 @@ bin/test <admin|dashboard|wpda|maintenance> [-w <worktree>]
 bin/test campo [-w <worktree>]
 ```
 
-Hotfix: `app · main-hotfix-<ref> · suíte completa · hotfix`. Informe também o SHA testado (`git rev-parse HEAD` da branch), porque o Integrador só avança a `main` até ele.
+Hotfix: `app · main-hotfix-<ref> · suíte completa · hotfix`. Informe também o SHA testado (SHA completo de 40 caracteres: `/opt/homebrew/bin/git rev-parse HEAD` na branch; neste Mac o `/usr/bin/git` aborta), porque o Integrador só avança a `main` até ele.
 
 ## Rotina da manhã
 

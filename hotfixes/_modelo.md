@@ -25,3 +25,5 @@ Copie para `hotfixes/<AAAA-MM-DD>-<referência>.md` (ex.: `2026-11-29-api190.md`
 ## CI da `main` depois do push
 
 <verde/vermelha e link da run>
+
+Preencha depois que a CI terminar. Verde: o Integrador move o card do hotfix para Verified. Vermelha: o card não vai para Verified e a correção segue como novo hotfix.
