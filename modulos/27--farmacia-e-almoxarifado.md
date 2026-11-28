@@ -1,6 +1,6 @@
 # Módulo 27 — Farmácia e almoxarifado
 
-- **Estado:** 27a Entregue (2026-10-30; F-27.1–F-27.7 `Verified`); 27b Entregue (2026-11-26; F-27.8–F-27.13 `Done`, Verified na verificação do módulo); insumos depois
+- **Estado:** 27a Entregue (2026-10-30; F-27.1–F-27.7 `Verified`); 27b Entregue (2026-11-26; F-27.8–F-27.13 `Done`, Verified na verificação do módulo); insumos Em andamento (desde 2026-11-28; F-27.14–F-27.19 `In Progress`)
 - **Tipo:** Ciclo 2
 
 ## Escopo (intenção)
@@ -52,6 +52,19 @@ Pesquisa da base do Hórus e da API do SI-BNAFAR v1.25 (2026-11-24): [`pesquisa/
 | F-27.11 | Envio diário ao SI-BNAFAR e simulado | api | 0045 |
 | F-27.12 | Situação, pendências, reenvio, correção, exclusão e alerta | api, dashboard, maintenance | 0045 |
 | F-27.13 | Saldo inicial por planilha | api, dashboard | 0045 |
+
+## Funcionalidades dos insumos
+
+| ID | Funcionalidade | Superfície | ADRs |
+|---|---|---|---|
+| F-27.14 | Catálogo CATMAT de materiais e quarta chave do estoque | api, dashboard, maintenance | 0045 |
+| F-27.15 | Inscrição em programa | api, dashboard | 0045 |
+| F-27.16 | Regras de cota e retirada por inscrição | api, dashboard | 0045 |
+| F-27.17 | Comodato de aparelhos | api, dashboard | 0045 |
+| F-27.18 | Bolsa de estomia no faturamento | api, dashboard | 0045, 0039 |
+| F-27.19 | Linha do tempo e inativação | api, dashboard | 0045 |
+
+Cards criados no board #1 em 2026-11-28, em `In Progress` (spec `superpowers/specs/2026-11-25-module-27-supplies-design.md`; contrato `superpowers/plans/2026-11-25-module-27-supplies-contracts.md`).
 
 ## Critério de fechamento (27a)
 

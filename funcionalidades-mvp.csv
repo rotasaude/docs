@@ -321,6 +321,12 @@ F-27.10,Saída externa,mod-27,api|dashboard,0045,feature
 F-27.11,Envio diário ao SI-BNAFAR e simulado,mod-27,api,0045,feature
 F-27.12,"Situação, pendências, reenvio, correção, exclusão e alerta",mod-27,api|dashboard|maintenance,0045,feature
 F-27.13,Saldo inicial por planilha,mod-27,api|dashboard,0045,feature
+F-27.14,Catálogo CATMAT de materiais e quarta chave do estoque,mod-27,api|dashboard|maintenance,0045,feature
+F-27.15,Inscrição em programa,mod-27,api|dashboard,0045,feature
+F-27.16,Regras de cota e retirada por inscrição,mod-27,api|dashboard,0045,feature
+F-27.17,Comodato de aparelhos,mod-27,api|dashboard,0045,feature
+F-27.18,Bolsa de estomia no faturamento,mod-27,api|dashboard,"0045,0039",feature
+F-27.19,Linha do tempo e inativação,mod-27,api|dashboard,0045,feature
 F-28.1,"Interruptor, profissionais de saúde bucal e unidade CEO",mod-28,api|dashboard|maintenance,0046,feature
 F-28.2,Consulta odontológica e ficha FAO,mod-28,api|dashboard,"0046,0031",feature
 F-28.3,Odontograma,mod-28,api|dashboard,0046,feature
