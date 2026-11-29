@@ -34,7 +34,7 @@ GIT=/opt/homebrew/bin/git
 
    **Jobs vermelhos conhecidos.** `bin/ci-known-red` lista, por app, os jobs que já falham na `main` por motivo registrado (decisão do usuário em 2026-11-29: `api production-boot`, falta `production.yml.enc` até o go-live; `api rspec`, `spec/tasks/city_rake_spec.rb:110` falha só na CI). Se só esses jobs falharem, o dia fecha com exit 0. O que muda:
    - o job conhecido deixa de proteger contra regressão nova *nele mesmo* (uma segunda falha no `rspec` da CI não vira exit 4). Quem protege é o noturno local, que roda a mesma suíte;
-   - quando o `bin/day-close` avisar `aviso: <app> <job> voltou verde`, tire a linha de `bin/ci-known-red` (commit na raiz) e avise o usuário;
+   - quando o `bin/day-close` avisar `aviso: <app> <job> voltou verde`, tire a linha de `bin/ci-known-red` (a raiz do monorepo não é git: edite o arquivo vivo e anote a mudança no relatório) e avise o usuário;
    - nunca acrescente linha ao arquivo sem decisão do usuário: job novo vermelho é hotfix.
 
 3. **Exit 0:** mova para Verified os cards listados no relatório confirmado.
