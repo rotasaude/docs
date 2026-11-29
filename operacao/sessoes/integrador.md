@@ -27,10 +27,15 @@ GIT=/opt/homebrew/bin/git
 
    | Exit | Significado | O que fazer |
    |---|---|---|
-   | 0 | Tudo verde (CI incluída) | Passo 3 |
+   | 0 | Tudo verde (CI incluída), ou vermelha só em jobs conhecidos (`CI vermelha só em jobs conhecidos (…)`) | Passo 3 |
    | 2 | Noturno não verde ou ausente (`dia retido`) | Nada é publicado. Avise o usuário e pare. Não rode `bin/day-open` |
    | 3 | Preflight ou push falhou (`main à frente do SHA testado`, fetch, main local divergente, push) | Dia retido. Avise o usuário com a mensagem e pare. Não rode `bin/day-open`. Se o push falhou no meio, os apps anteriores já foram publicados: diga quais |
-   | 4 | CI da `main` não verde (`cards NÃO vão para Verified`) | Passo 4 |
+   | 4 | CI da `main` vermelha em job fora da lista conhecida, ou sem resposta (`cards NÃO vão para Verified`) | Passo 4 |
+
+   **Jobs vermelhos conhecidos.** `bin/ci-known-red` lista, por app, os jobs que já falham na `main` por motivo registrado (decisão do usuário em 2026-11-29: `api production-boot`, falta `production.yml.enc` até o go-live; `api rspec`, `spec/tasks/city_rake_spec.rb:110` falha só na CI). Se só esses jobs falharem, o dia fecha com exit 0. O que muda:
+   - o job conhecido deixa de proteger contra regressão nova *nele mesmo* (uma segunda falha no `rspec` da CI não vira exit 4). Quem protege é o noturno local, que roda a mesma suíte;
+   - quando o `bin/day-close` avisar `aviso: <app> <job> voltou verde`, tire a linha de `bin/ci-known-red` (commit na raiz) e avise o usuário;
+   - nunca acrescente linha ao arquivo sem decisão do usuário: job novo vermelho é hotfix.
 
 3. **Exit 0:** mova para Verified os cards listados no relatório confirmado.
    - Busque os IDs (variam; não use valores antigos):
@@ -136,7 +141,8 @@ O hotfix é a única exceção à regra de que a `main` só anda de manhã.
 - Fast-forward da `main` além do SHA testado (noturno ou hotfix).
 - Merge commit na `main`. Se o fast-forward não for possível, o dia fica retido.
 - Agir sem a confirmação do usuário (relatório da manhã, hotfix).
-- Mover card para Verified sem exit 0 do `bin/day-close` (inclui a CI verde), ou fora da lista do relatório confirmado.
+- Mover card para Verified sem exit 0 do `bin/day-close` (inclui a CI verde ou vermelha só em jobs conhecidos), ou fora da lista do relatório confirmado.
+- Acrescentar linha a `bin/ci-known-red` sem decisão do usuário.
 - Apagar branch do dia na mão: quem apaga é o `bin/day-open`.
 - `push --force` ou `-D` em qualquer branch.
 - Rodar teste: pedido à Testes.
