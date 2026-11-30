@@ -159,20 +159,49 @@ Um pool inteiro (5 threads em dev, 10 em produção) escuta `realtime` junto com
 2. **C como piloto**, só se a medição depois de A mostrar gargalo no transporte ou no custo por cidade. O candidato é um laço só (por exemplo `Bnafar::DeliverJob` ou `Rnds::DeliverJob`), com o resultado comparado ao do Ruby.
 3. **Domínio, varredura e plataforma ficam em Ruby.** A varredura pode virar SQL agendado se M3 e M4 pesarem, mas o ganho é pequeno.
 
-## 6. Decisões em aberto (J1–J8)
+## 6. Decisões em aberto (J1–J9)
 
 | # | Pergunta | Recomendação |
 |---|---|---|
-| J1 | Diagnosticar M1 antes de tudo? | Sim. É pré-requisito de qualquer medida. |
-| J2 | Onde medir a linha de base? | Staging com `eager_load`, 2 cidades reais e N sintéticas, medindo latência por fila, execuções por minuto e RSS e conexões por cidade |
+| J1 | Diagnosticar M1 antes de tudo? | Resolvido em 30/11: diagnosticado e corrigido (merge `7c084b2a`, ver M1) |
+| J2 | Onde medir a linha de base? | Staging com `eager_load`, 2 cidades reais e N sintéticas, medindo latência por fila, execuções por minuto e RSS e conexões por cidade. Primeira etapa no dev: 24 h a partir de 30/11 às 20h47 UTC (`evidencias/2026-11-30-linha-de-base-dev/`) |
 | J3 | Sondagem ou gatilho nos 4 laços de 1 min? | Gatilho (enqueue no commit, que o `Ledi::Enqueue` já faz) e sondagem lenta só como rede de segurança |
 | J4 | Até quantas cidades o modelo de 7 processos por cidade aguenta? | Definir um teto de memória e conexões por máquina e uma métrica de corte; decide se B ou C entra |
 | J5 | Worker em máquina própria, quando? | Já é possível. Junto com A; avaliar PgBouncer por causa de M4 |
 | J6 | Piloto Go: qual laço e qual contrato? | Um laço de transporte, com outbox versionada em `contracts/` |
 | J7 | Como o Go lida com dado cifrado? | O Go nunca lê coluna cifrada pelo AR; recebe payload com envelope próprio e chave fora do `master.key` |
 | J8 | Contrato entre produtor e consumidor (M6) | Nome e argumentos de job tratados como contrato; ordem de deploy (worker antes do api) escrita no runbook |
+| J9 | Como dar nome humano e código aos jobs nas telas? | Catálogo único `config/job_catalog.yml` (seção 7, caminho C) |
 
-## 7. Arquivos
+## 7. Nomes e códigos dos jobs (proposta, 30/11)
+
+**Problema.** Nas telas de Filas e de Saúde do dashboard e do admin, o operador vê nomes técnicos:
+
+- **Tarefas recorrentes:** aparece a chave do `recurring.yml` (`care_lines_suggest`). O `Admin::QueuesQuery.recurring_tasks` já usa `task.description` quando existe, mas nenhuma das 40 tarefas tem descrição.
+- **Falhas:** aparece a classe (`CareLines::SuggestJob`).
+- **Agenda:** sai crua, em inglês (`every day at 6:45am America/Sao_Paulo`).
+- **Identificador:** não há nenhum para citar um job numa conversa, num card ou num alerta.
+
+**Caminhos.**
+
+| Caminho | Como | A favor | Contra |
+|---|---|---|---|
+| A. `description:` no `recurring.yml` | Escrever o nome em cada uma das 40 tarefas recorrentes | Não muda código: a API já lê esse campo | Não cobre os 42 jobs por evento ou disparados, nem a lista de falhas. Não tem um campo próprio para o código |
+| B. Declarar na classe | Cada job declara código e nome (por exemplo, `job_label "LC-02", "…"` no `ApplicationJob`) | O nome mora junto do código | Mexe em 82 arquivos; a lista fica espalhada e é difícil de revisar de uma vez |
+| **C. Catálogo único** (recomendado) | `config/job_catalog.yml`, por classe: código, nome, grupo e descrição | Uma lista só, fácil de revisar, que cobre os 82 jobs | Um arquivo a mais para manter (um spec garante isso) |
+
+**Como seria o C.**
+
+1. **Código estável:** prefixo do grupo mais um número, por exemplo AGD-01 (Agenda), LC-02 (Linhas de cuidado) e LEDI-03 (Integrações LEDI/PEC). O código nunca é reaproveitado: um job removido deixa o número vago.
+2. **Ponto de partida:** o catálogo é gerado do inventário (`evidencias/2026-11-30-inventario-jobs-workers/data.json`), que já traz grupo e descrição em português para os 82 jobs, e depois passa por revisão. Exemplo: `care_lines_suggest` → `CareLines::SuggestJob` → **LC-02 · Gerar as sugestões diárias das linhas de cuidado**.
+3. **Proteção:** um spec de arquitetura garante que toda subclasse de `ApplicationJob` tenha entrada no catálogo, que os códigos sejam únicos e que nenhum código some. É o mesmo padrão da guarda R18.
+4. **API:** passa a mandar `code`, `label` e `group` nas tarefas recorrentes (pela `class_name` da tarefa) e nas falhas (pela `class_name` do job). As tarefas de `command:` (limpeza da própria fila) ganham entrada pela chave.
+5. **Telas:** mostram "código · nome" em destaque, com a chave ou a classe em letra menor, para quem depura. A agenda sai em português ("todo dia às 6h45", "a cada 1 min") por um formatador simples sobre o texto do Fugit.
+6. **Ganho com o Go:** o catálogo independe de linguagem e serve de contrato de identificação dos jobs se parte deles migrar (J6 e J8).
+
+**Quem faz:** a sessão do api cuida do catálogo, do spec e da API; as sessões do dashboard e do admin cuidam das telas. O encaminhamento (card) fica para o plano.
+
+## 8. Arquivos
 
 - `evidencias/2026-11-30-inventario-jobs-workers/index.html`: a página, que abre sem servidor.
 - `data.json` e `jobs.tsv`: os 82 jobs com grupo, gatilho, agenda, fila, o que fazem, integração, classe de migração, execuções por dia, p50 e p95 no dev, falhas na fila e acoplamento.
