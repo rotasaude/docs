@@ -1,6 +1,6 @@
 # Módulo 27 — Farmácia e almoxarifado
 
-- **Estado:** 27a Entregue (2026-10-30; F-27.1–F-27.7 `Verified`); 27b Entregue (2026-11-26; F-27.8–F-27.13 `Done`, Verified na verificação do módulo); insumos Entregue (2026-11-29, publicado na `main` em 2026-11-30; F-27.14–F-27.19 `Verified`; gate de go-live da estomia na api#202)
+- **Estado:** 27a Entregue (2026-10-30; F-27.1–F-27.7 `Verified`); 27b Entregue (2026-11-26; F-27.8–F-27.13 `Done`, Verified na verificação do módulo); 27c (insumos) Entregue (2026-11-29, publicado na `main` em 2026-11-30; F-27.14–F-27.19 `Verified`; gate de go-live da estomia na api#202)
 - **Tipo:** Ciclo 2
 
 ## Escopo (intenção)
@@ -12,7 +12,7 @@ Dispensação, estoque por unidade, lotes e validade, almoxarifado central. Lacu
 | Entrega | O que entra | Quando |
 |---|---|---|
 | 27a — Estoque e dispensação | Almoxarifado central e farmácia da unidade, medicamentos CATMAT com lote e validade, entradas, transferências, inventário, dispensação pela receita, controlados pelo farmacêutico | Agora |
-| Insumos | Catálogo de materiais (seringa, fita, lanceta, curativo) sobre o mesmo estoque | Depois do 27a |
+| 27c — Insumos: diabetes e estomia | Catálogo de materiais (seringa, fita, lanceta, curativo) sobre o mesmo estoque, inscrição em programa, cota, comodato de aparelhos e bolsa de estomia no faturamento | Depois do 27a |
 | 27b — Envio federal | BNAFAR/Hórus, depois de pesquisa | Depois do 27a |
 | Importação do Hórus | Histórico do Hórus importado para o Rota Saúde, para a cidade que deixar o Hórus (decisão do usuário, 2026-11-24) | Com o 27b |
 
@@ -53,7 +53,7 @@ Pesquisa da base do Hórus e da API do SI-BNAFAR v1.25 (2026-11-24): [`pesquisa/
 | F-27.12 | Situação, pendências, reenvio, correção, exclusão e alerta | api, dashboard, maintenance | 0045 |
 | F-27.13 | Saldo inicial por planilha | api, dashboard | 0045 |
 
-## Funcionalidades dos insumos
+## Funcionalidades do 27c (insumos)
 
 | ID | Funcionalidade | Superfície | ADRs |
 |---|---|---|---|
