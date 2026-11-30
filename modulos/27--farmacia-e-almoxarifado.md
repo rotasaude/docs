@@ -1,6 +1,6 @@
 # Módulo 27 — Farmácia e almoxarifado
 
-- **Estado:** 27a Entregue (2026-10-30; F-27.1–F-27.7 `Verified`); 27b Entregue (2026-11-26; F-27.8–F-27.13 `Done`, Verified na verificação do módulo); insumos Em andamento (desde 2026-11-28; F-27.14–F-27.19 `In Progress`)
+- **Estado:** 27a Entregue (2026-10-30; F-27.1–F-27.7 `Verified`); 27b Entregue (2026-11-26; F-27.8–F-27.13 `Done`, Verified na verificação do módulo); insumos Entregue (2026-11-29; F-27.14–F-27.19 `Done`, Verified depois do noturno verde e da publicação da `main`; gate de go-live da estomia na api#202)
 - **Tipo:** Ciclo 2
 
 ## Escopo (intenção)
