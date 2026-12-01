@@ -308,6 +308,14 @@ F-26.9,Estado por pedido e documento RIRA conferido,mod-26,api,"0044,0047",featu
 F-26.10,"Envio contínuo, cadeia de substituição e reconciliação",mod-26,api,"0044,0047",feature
 F-26.11,"Carga inicial, alarme D-1 e telas de envio",mod-26,api|dashboard,"0044,0047",feature
 F-26.12,Simulado e validação oficial na CI,mod-26,api,"0044,0047",feature
+F-26.13,SIGTAP completa e interruptor,mod-26,api|maintenance,0044,feature
+F-26.14,"Pedido por laudo (APAC, OCI, AIH)",mod-26,api|dashboard,0044,feature
+F-26.15,Faixas de numeração e dígito verificador,mod-26,api|dashboard,0044,feature
+F-26.16,Espelho da FPO e reserva de teto,mod-26,api|dashboard,0044,feature
+F-26.17,OCI e faturamento,mod-26,api|dashboard,0044,feature
+F-26.18,Remessa APAC,mod-26,api|dashboard,0044,feature
+F-26.19,Laudo em PDF e assinatura,mod-26,api|dashboard|contracts,0044,feature
+F-26.20,Fila nominal da OCI (e-SUS Captação de Filas),mod-26,api|dashboard,0044,feature
 F-27.1,"Interruptor, papéis e locais de estoque",mod-27,api|dashboard|maintenance,0045,feature
 F-27.2,"Entradas, lotes e validade",mod-27,api|dashboard,0045,feature
 F-27.3,Transferência do almoxarifado para a unidade,mod-27,api|dashboard,0045,feature

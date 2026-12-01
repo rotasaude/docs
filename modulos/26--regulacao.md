@@ -1,6 +1,6 @@
 # Módulo 26 — Regulação de média e alta complexidade
 
-- **Estado:** 26a Entregue (2026-10-29; F-26.1–F-26.7 `Verified`); 26c Entregue (2026-11-28; F-26.8–F-26.12 `Done`, `Verified` na verificação do módulo); 26b depois
+- **Estado:** 26a Entregue (2026-10-29; F-26.1–F-26.7 `Verified`); 26c Entregue (2026-11-28; F-26.8–F-26.12 `Done`, `Verified` na verificação do módulo); 26b Em andamento (F-26.13–F-26.18 `Done`; F-26.19 até a tag `clinical-v1.3.0`; F-26.20 parada sem o layout da Captação)
 - **Tipo:** Ciclo 2
 
 ## Escopo (intenção)
@@ -50,6 +50,21 @@ Pesquisa do 26c (2026-11-23): [`pesquisa/2026-11-23-mira-regulacao-rnds-26c.md`]
 | F-26.12 | Simulado e validação oficial na CI | api | 0044, 0047 |
 
 Cards criados no board #1 em 2026-11-26 e em `Done` desde 2026-11-28 (spec `superpowers/specs/2026-11-25-module-26c-mira-design.md`; contrato `superpowers/plans/2026-11-25-module-26c-mira-contracts.md`).
+
+## Funcionalidades do 26b
+
+| ID | Funcionalidade | Superfície | ADRs |
+|---|---|---|---|
+| F-26.13 | SIGTAP completa e interruptor | api, maintenance | 0044 |
+| F-26.14 | Pedido por laudo (APAC, OCI, AIH) | api, dashboard | 0044 |
+| F-26.15 | Faixas de numeração e dígito verificador | api, dashboard | 0044 |
+| F-26.16 | Espelho da FPO e reserva de teto | api, dashboard | 0044 |
+| F-26.17 | OCI e faturamento | api, dashboard | 0044 |
+| F-26.18 | Remessa APAC | api, dashboard | 0044 |
+| F-26.19 | Laudo em PDF e assinatura | api, dashboard, contracts | 0044 |
+| F-26.20 | Fila nominal da OCI (e-SUS Captação de Filas) | api, dashboard | 0044 |
+
+Cards F-26.13–F-26.19 criados no board #1 em 2026-11-30 (spec `superpowers/specs/2026-11-25-module-26b-apac-oci-aih-design.md`; contrato `superpowers/plans/2026-11-25-module-26b-apac-contracts.md`). Em 2026-12-01 o usuário decidiu fechar o 26b com a remessa: o F-26.18 ficou só com a remessa APAC, e a fila nominal da OCI (Task 14 do api e a volta da tela ao menu do dashboard) virou o F-26.20, `Not Started` até haver o layout do e-SUS Captação de Filas. Ela é o plano B do envio da OCI, que já vai ao MIRA pelo 26c (Q3). O ADR do 26b sai no fechamento do módulo.
 
 ## Critério de fechamento (26a)
 
