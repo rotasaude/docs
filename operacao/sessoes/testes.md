@@ -9,9 +9,8 @@ Modelo: Sonnet. O trabalho é seguir este procedimento.
    - mudança transversal (migração, initializers, Gemfile, `spec/support`, `Current`, `CityConnection`, `Platform.audit`/R18, jobs base);
    - arquivo fora de `app/` e `lib/` que não tem regra no recorte (a saída do `--affected` manda pedir);
    - hotfix, antes do merge (design §7).
-2. Monta e apresenta o relatório da manhã (abaixo).
 
-A Testes é a única sessão que roda `bin/test api --full`. As demais rodam o recorte (`bin/test api --affected`).
+A Testes é a única sessão que roda `bin/test api --full` **sob demanda**. As demais rodam o recorte (`bin/test api --affected`). O `bin/nightly` (agendado às 22h ou reexecução pós-correção com `--apps`) não é da Testes: é da sessão "Noturno - Test & Report".
 
 ## Pedido de suíte completa
 
@@ -31,44 +30,14 @@ bin/test campo [-w <worktree>]
 
 Hotfix: `app · main-hotfix-<ref> · suíte completa · hotfix`. Informe também o SHA testado (SHA completo de 40 caracteres: `/opt/homebrew/bin/git rev-parse HEAD` na branch; neste Mac o `/usr/bin/git` aborta), porque o Integrador só avança a `main` até ele.
 
-## Rotina da manhã
+## Relatório da manhã: não é mais da Testes
 
-1. Gere o relatório, na raiz do monorepo:
+Desde 2026-12-02, o relatório do noturno é da sessão **"Noturno - Test & Report"**. O procedimento dela está em `noturno.md`, e o rollout por app, em `integrador.md`. Ela também cuida da lista de cards para Verified, do encaminhamento de falha às sessões "Noturno - <App>" e do aviso ao Integrador.
 
-   ```
-   bin/day-report
-   ```
-
-   Sem argumento usa o noturno mais recente. Exit 0 imprime o relatório; exit 1 é "sem relatório do noturno" ou arquivo ilegível (avise o usuário e pare).
-
-2. A linha final sai assim:
-
-   ```
-   Liberado para push: sim · cards para Verified: (sessão Testes)
-   ```
-
-   Complete `cards para Verified` (só com `Liberado para push: sim`):
-   - liste os cards em Done do Project #1 da org `rotasaude`:
-
-     ```
-     gh project item-list 1 --owner rotasaude --format json -L 200
-     ```
-
-   - fique com os cards cujos commits estão em `commits` do noturno (`.test-runs/nightly/<data>.json`, campo `commits` de cada app). A relação vem da referência da issue (`#123`, `F-26.31`) na mensagem do commit ou no nome do worktree/branch.
-   - card em Done sem commit no relatório não entra.
-
-   Com `Liberado para push: NÃO`, escreva `cards para Verified: nenhum` e não monte lista.
-
-3. Apresente ao usuário o relatório inteiro, com a linha completada. Destaque, quando houver:
-   - `merges sem recorte` (o usuário precisa confirmar ciente);
-   - escapes;
-   - falhas e o `merge suspeito`;
-   - `NÃO RODOU` e a causa.
-
-4. Avise o Integrador **só depois** de o usuário confirmar, repassando a lista de cards.
+Se um pedido de relatório da manhã, de reexecução do noturno ou de liberação chegar à Testes, recuse e indique a "Noturno - Test & Report".
 
 ## Nunca
 
-- Investigar falha sem pedido: o diagnóstico é da sessão dona do app.
+- Investigar falha sem pedido: o diagnóstico é da sessão dona do app (no vermelho do noturno, da "Noturno - <App>").
 - Fazer push, merge, mover card ou apagar branch.
 - Rodar `rspec`, `vitest` ou `jest` direto: tudo passa pelo `bin/test`.
